@@ -36,7 +36,7 @@ class BleMeshService : Service() {
             }
         )
         createNotificationChannel()
-        startForeground(NOTIF_ID, buildNotification("ChatFlow mesh active"))
+        startForeground(NOTIF_ID, buildNotification("Aegis mesh active"))
         engine.start()
         scope.launch {
             engine.status.collect { s ->
@@ -63,7 +63,7 @@ class BleMeshService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
             val ch = NotificationChannel(
-                CHANNEL_ID, "ChatFlow Mesh",
+                CHANNEL_ID, "Aegis Mesh",
                 NotificationManager.IMPORTANCE_LOW
             ).apply { description = "Keeps the BLE mesh alive" }
             nm.createNotificationChannel(ch)
@@ -77,7 +77,7 @@ class BleMeshService : Service() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("ChatFlow")
+            .setContentTitle("Aegis")
             .setContentText(text)
             .setSmallIcon(R.drawable.ic_notification)
             .setOngoing(true)
