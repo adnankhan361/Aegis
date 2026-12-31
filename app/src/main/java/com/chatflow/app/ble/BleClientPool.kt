@@ -66,8 +66,8 @@ class BleClientPool(
 
     fun connectedCount(): Int = peers.values.count { it.characteristic != null }
 
-    fun send(data: ByteArray) {
-        peers.values.filter { it.characteristic != null }.forEach { peer ->
+    fun send(data: ByteArray, except: BluetoothDevice? = null) {
+        peers.values.filter { it.characteristic != null && it.device.address != except?.address }.forEach { peer ->
             val chunkSize = (peer.mtu - 3).coerceAtLeast(20)
             var offset = 0
             while (offset < data.size) {
