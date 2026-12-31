@@ -15,8 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.chatflow.app.ble.BleMeshService
-import com.chatflow.app.ui.nav.ChatFlowNav
-import com.chatflow.app.ui.theme.ChatFlowTheme
+import com.chatflow.app.ui.nav.AegisNav
+import com.chatflow.app.ui.theme.AegisTheme
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 
@@ -44,9 +44,9 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            val app = applicationContext as ChatFlowApp
+            val app = applicationContext as AegisApp
             val themeMode by app.container.prefs.themeMode.collectAsState(initial = "system")
-            ChatFlowTheme(themeMode = themeMode) {
+            AegisTheme(themeMode = themeMode) {
                 val permState = rememberMultiplePermissionsState(permissions)
 
                 LaunchedEffect(permState.allPermissionsGranted) {
@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
                 if (!permState.allPermissionsGranted) {
                     PermissionGate(onGrant = { permState.launchMultiplePermissionRequest() })
                 } else {
-                    ChatFlowNav(container = app.container)
+                    AegisNav(container = app.container)
                 }
             }
         }
@@ -76,12 +76,12 @@ private fun PermissionGate(onGrant: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text("ChatFlow", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+            Text("Aegis", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             Text("Offline Bluetooth LE Mesh Chat", style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(32.dp))
             Text(
-                "ChatFlow needs Bluetooth and nearby-devices permissions to discover peers and " +
+                "Aegis needs Bluetooth and nearby-devices permissions to discover peers and " +
                     "route encrypted messages across the mesh.",
                 style = MaterialTheme.typography.bodyMedium
             )
