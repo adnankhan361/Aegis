@@ -103,9 +103,9 @@ class BleGattServer(
     }
 
     @SuppressLint("MissingPermission")
-    fun notifySubscribers(data: ByteArray) {
+    fun notifySubscribers(data: ByteArray, except: BluetoothDevice? = null) {
         val s = server ?: return
-        subscribers.toList().forEach { dev ->
+        subscribers.toList().filter { it.address != except?.address }.forEach { dev ->
             try {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     s.notifyCharacteristicChanged(dev, characteristic, false, data)
