@@ -15,8 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.chatflow.app.ble.BleMeshService
-import com.chatflow.app.ui.nav.AegisNav
-import com.chatflow.app.ui.theme.AegisTheme
+import com.chatflow.app.ui.nav.ChatFlowNav
+import com.chatflow.app.ui.theme.ChatFlowTheme
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.rememberMultiplePermissionsState
 
@@ -44,9 +44,9 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            val app = applicationContext as AegisApp
+            val app = applicationContext as ChatFlowApp
             val themeMode by app.container.prefs.themeMode.collectAsState(initial = "system")
-            AegisTheme(themeMode = themeMode) {
+            ChatFlowTheme(themeMode = themeMode) {
                 val permState = rememberMultiplePermissionsState(permissions)
 
                 LaunchedEffect(permState.allPermissionsGranted) {
@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
                 if (!permState.allPermissionsGranted) {
                     PermissionGate(onGrant = { permState.launchMultiplePermissionRequest() })
                 } else {
-                    AegisNav(container = app.container)
+                    ChatFlowNav(container = app.container)
                 }
             }
         }
