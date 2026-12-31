@@ -37,7 +37,9 @@ class MeshEngine(
 
     private val advertiser = BleAdvertiser(adapter)
     private val gattServer = BleGattServer(context) { data, dev -> onPacket(data, dev) }
-    private val clientPool = BleClientPool(
+    private lateinit var clientPool: BleClientPool
+    private val clientPoolInitializer = run {
+        clientPool = BleClientPool(
         context,
         onPacketIn = { data, dev -> onPacket(data, dev) },
         onConnected = { dev ->
@@ -47,7 +49,9 @@ class MeshEngine(
         onDisconnected = {
             _status.value = _status.value.copy(connected = clientPool.connectedCount())
         }
-    )
+        )
+        Unit
+    }
     private val scanner = BleScanner(adapter) { result ->
         val device = result.device
         if (!clientPool.isConnected(device)) {
